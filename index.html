@@ -1,0 +1,71 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+
+<body>
+    <h1>Meus Dados</h1>
+
+    <div class="card" id="perfil"></div>
+    <div class="card" id="enderecos"></div>
+    <div class="card" id="escolaridade"></div>
+
+    <script>
+        async function carregarDados() {
+            const perfilReq = fetch('http://localhost:3000/perfil');
+            const [ perfilRes ]= await Promise.all([perfilReq]);
+            const perfil = await perfilRes.json();
+
+            document.getElementById('perfil').innerHTML =
+                `<h2>Perfil</h2>
+                <p>Nome: ${perfil.nome}</p>
+                <p>idade: ${perfil.idade}</p>`;
+
+        }
+        carregarDados();
+        
+    </script>
+     <script>
+        async function carregarDados() {
+            const endereçoReq = fetch('http://localhost:3000/endereço');
+            const [ endereçoRes ]= await Promise.all([endereçoReq]);
+            const endereço = await endereçoRes.json();
+
+            document.getElementById('enderecos').innerHTML =
+                `<h2>Endereço</h2>
+                <p>rua: ${endereço.rua}</p>
+                <p>bairro: ${endereço.bairro}</p>
+                <p>cep: ${endereço.cep}</p>
+                <p>uf: ${endereço.uf}</p>`;
+
+        }
+        carregarDados();
+        
+    </script>
+    <script>
+        async function carregarDados() {
+            const escolaridadeReq = fetch('http://localhost:3000/escolaridade');
+            const [ escolaridadeRes ]= await Promise.all([escolaridadeReq]);
+            const escolaridade = await escolaridadeRes.json();
+
+            document.getElementById('escolaridade').innerHTML =
+                `<h2>Escolaridade</h2>
+                <p>rua: ${escolaridade.curso}</p>
+                <p>bairro: ${escolaridade.ano}</p>
+                <p>cep: ${escolaridade.escola}</p>
+                <p>uf: ${escolaridade.conclusão}</p>`;
+
+        }
+        carregarDados();
+        
+    </script>
+
+
+</body>
+
+</html>
